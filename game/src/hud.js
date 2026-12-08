@@ -55,22 +55,23 @@ function staminaBar(ctx, x, y, w, label, value, color) {
   ctx.fillRect(x, y + 6, (w * Math.max(0, Math.min(100, value))) / 100, 9);
 }
 function drawLeftRail(ctx, match) {
-  panel(ctx, 14, 86, 218, 196);
+  panel(ctx, 14, 86, 218, 224);
   text(ctx, 'TEAM STATE', 28, 112, 14, '#bfe9e4');
   staminaBar(ctx, 28, 140, 190, 'TEAL STAMINA', match.stamina.teal, TEAL);
   staminaBar(ctx, 28, 182, 190, 'AMBER STAMINA', match.stamina.amber, AMBER);
   text(ctx, `POSSESSION  TEAL ${match.possession}%`, 28, 228, 14);
   text(ctx, `FORMATION  ${TEAMS.teal.formation} v ${TEAMS.amber.formation}`, 28, 250, 14);
   text(ctx, `xG  TEAL ${expectedGoals(match, 'teal').toFixed(2)} · AMBER ${expectedGoals(match, 'amber').toFixed(2)}`, 28, 272, 14, '#ffd34d');
+  text(ctx, match.memoryLabel, 28, 296, 11, '#bfe9e4');
 }
 function drawRightRail(ctx, match, odds) {
   panel(ctx, 1048, 86, 218, 232);
   const amberBall = match.carrier.startsWith('AMBER');
   text(ctx, amberBall ? 'THREAT — AMBER BALL' : 'CHANCE — TEAL BALL', 1062, 112, 14, amberBall ? AMBER : TEAL);
   text(ctx, `${match.carrier} · ${match.distanceMeters}m OUT`, 1062, 140, 17);
-  text(ctx, amberBall ? 'INTENT: CUT INSIDE + SHOOT' : 'INTENT: FINISH THROUGH GLARE', 1062, 164, 12, '#e8f4f8');
+  text(ctx, match.intentLabel, 1062, 164, 12, '#e8f4f8');
   text(ctx, `P(GOAL) ${percent(odds.shoot)} FROM ${match.distanceMeters}m`, 1062, 190, 15, '#ffd34d');
-  text(ctx, amberBall ? 'COUNTER: TEAL 4 DELAY · GK SET' : 'COUNTER: AMBER 4 CLOSING 3m', 1062, 214, 12, '#e8f4f8');
+  text(ctx, match.counterLabel, 1062, 214, 12, '#e8f4f8');
   text(ctx, 'GLARE WINDOWS', 1062, 248, 13, '#bfe9e4');
   for (let i = 1; i <= 5; i++) {
     const cx = 1078 + (i - 1) * 38;
@@ -81,15 +82,12 @@ function drawRightRail(ctx, match, odds) {
     ctx.fill();
     text(ctx, `${i}`, cx, 277, 13, '#10222e', 'bold', 'center');
   }
-  text(ctx, odds.glare.open ? 'WINDOW OPEN: SHOOT ↑ PASS ↓' : 'WINDOW SHUT: PASS ↑ SHOOT ↓', 1062, 306, 12, '#ffd34d');
+  text(ctx, odds.glare.open ? 'WINDOW OPEN · SHOOT UP' : 'WINDOW SHUT · PASS UP', 1062, 306, 12, '#ffd34d');
 }
 function drawDecisionDeck(ctx, match, odds) {
   const amberBall = match.carrier.startsWith('AMBER');
   panel(ctx, 300, 84, 680, 34);
-  text(ctx, odds.glare.open
-    ? 'COMPUTING GLARE ANGLE… KEEPER SIGHTLINE −62% · PASS LANES WASHED OUT'
-    : 'COMPUTING PASS LANES… GLARE SHUT · KEEPER SEES EVERYTHING',
-  640, 107, 15, '#ffd34d', 'bold', 'center');
+  text(ctx, match.bannerLabel, 640, 107, 15, '#ffd34d', 'bold', 'center');
   panel(ctx, 420, 582, 640, 30);
   text(ctx, amberBall
     ? `PRICED DILEMMA: PRESS ${percent(odds.press)} WIN BALL  vs  DROP AND CONCEDE ${percent(odds.shoot)} SHOT`
@@ -116,11 +114,12 @@ function drawReceipt(ctx, match) {
   panel(ctx, 36, 110, 560, 520);
   text(ctx, `FULL TIME — TEAL ${match.score.teal} – ${match.score.amber} AMBER`, 316, 156, 27, INK, 'bold', 'center');
   text(ctx, 'MATCH RECEIPT · EVERY CHANCE PRICED', 316, 184, 15, '#ffd34d', 'bold', 'center');
-  let y = 222;
+  text(ctx, '90\' GOAL — CROWD ROARS, SALT-FLAT STANDS ON THEIR FEET', 316, 208, 13, '#ffffff', 'bold', 'center');
+  let y = 236;
   for (const row of match.ledger) {
     text(ctx, row.label, 66, y, 15, row.team === 'teal' ? TEAL : AMBER);
     text(ctx, `xG ${row.xg.toFixed(2)}`, 566, y, 15, INK, 'bold', 'right');
-    y += 27;
+    y += 25;
   }
   const tealSum = match.ledger.filter((r) => r.team === 'teal').map((r) => r.xg.toFixed(2)).join(' + ');
   const amberSum = match.ledger.filter((r) => r.team === 'amber').map((r) => r.xg.toFixed(2)).join(' + ');

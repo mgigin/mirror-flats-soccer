@@ -16,6 +16,10 @@ export function createMatch(random) {
     distanceMeters: 38,
     pressure: 1,
     ledger: [],
+    intentLabel: 'INTENT: BUILD VIA MIDDLE',
+    counterLabel: 'COUNTER: AMBER 6 SET SHAPE',
+    bannerLabel: 'COMPUTING CENTER LANE… WINDOW 1 OPEN · PASS LANES WASHED OUT',
+    memoryLabel: 'MEMORY: MIDDLE LOGGED 12\'',
     ticker: 'TEAL 8 ON THE BALL AT THE CENTER CIRCLE — GLARE WINDOW 1 IS OPEN',
     over: false,
     winner: null,
@@ -29,12 +33,20 @@ export function showcaseState(name, random) {
     m.clock = 89 * 60 + 12; m.score = { teal: 2, amber: 2 };
     m.stamina = { teal: 41, amber: 44 }; m.possession = 54;
     m.scene = 'cover'; m.carrier = 'TEAL 9'; m.distanceMeters = 14; m.pressure = 1;
+    m.intentLabel = 'INTENT: FINISH THROUGH GLARE';
+    m.counterLabel = 'COUNTER: AMBER 4 CLOSING 3m';
+    m.bannerLabel = 'COMPUTING GLARE ANGLE… KEEPER SIGHTLINE −62% · PASS LANES WASHED OUT';
+    m.memoryLabel = 'MEMORY: AMBER 4 PATTERN';
     m.ledger = ledgerRows().slice(0, 8);
     m.ticker = 'TEAL 9 THROUGH ON GOAL — AMBER 4 CLOSING FROM 3m — KEEPER STARING INTO GLARE';
   } else if (name === 'counter') {
     m.clock = 63 * 60 + 5; m.score = { teal: 1, amber: 2 };
     m.stamina = { teal: 63, amber: 66 }; m.possession = 51;
     m.scene = 'counter'; m.carrier = 'AMBER 9'; m.distanceMeters = 24; m.pressure = 1;
+    m.intentLabel = 'INTENT: CUT INSIDE + SHOOT';
+    m.counterLabel = 'COUNTER: TEAL 4 DELAY · GK SET';
+    m.bannerLabel = 'COMPUTING PRESS ANGLE… TEAL 4 RECOVERING · GK SET';
+    m.memoryLabel = 'MEMORY: CUT-IN PATTERN 63\'';
     m.ledger = ledgerRows().slice(0, 5);
     m.ticker = 'AMBER 9 BREAKS INTO SPACE — TEAL 4 RECOVERING — PRESS OR DROP?';
   } else if (name === 'final') {
@@ -54,9 +66,10 @@ function ledgerRows() {
     { team: 'teal', label: "34' TEAL 10 FAR POST", xg: 0.48 },
     { team: 'amber', label: "47' AMBER 7 GLARE SHOT", xg: 0.63 },
     { team: 'teal', label: "58' TEAL 9 HEADER", xg: 0.71 },
-    { team: 'amber', label: "63' AMBER 9 COUNTER", xg: 0.44 },
+    { team: 'amber', label: "63' AMBER 9 COUNTER", xg: 0.34 },
+    { team: 'teal', label: "74' TEAL 10 EQUALIZER HEADER", xg: 0.52 },
     { team: 'amber', label: "79' AMBER 11 SNAPSHOT", xg: 0.25 },
-    { team: 'teal', label: "89' TEAL 9 GLARE FINISH", xg: 0.41 },
+    { team: 'teal', label: "89' TEAL 9 GLARE FINISH", xg: 0.48 },
     { team: 'teal', label: "90' TEAL 7 REBOUND", xg: 0.19 },
   ];
 }
