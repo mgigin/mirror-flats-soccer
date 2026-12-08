@@ -1,0 +1,7 @@
+/* Mirror Flats page shell: one fixed 1280x720 stage, no network fonts. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b1620; }
+body { min-height: 100vh; display: grid; place-items: center; font-family: Arial, Helvetica, sans-serif; }
+#stage { position: relative; width: 1280px; height: 720px; }
+#pitch { display: block; width: 1280px; height: 720px; background: #dcebf2; cursor: pointer; }
+#fallback { position: absolute; left: 24px; bottom: 8px; color: #ffffff; font-size: 13px; }
